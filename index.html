@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard móvil - Material POP Televenta</title>
+<style>
+  :root {
+    --bg:#f6f8fb; --card:#ffffff; --ink:#152033; --muted:#5c6b7a; --line:#e6ecf2;
+    --ok:#178f5b; --warn:#f29f05; --bad:#d64545; --accent:#0b66ff; --chip:#eef4ff;
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family: -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 14px 14px 28px; }
+  .hero {
+    background: linear-gradient(135deg,#0b66ff,#34a0ff);
+    color:#fff; border-radius:18px; padding:18px 16px; box-shadow:0 8px 28px rgba(11,102,255,.18);
+  }
+  .hero h1 { margin:0 0 6px; font-size:22px; line-height:1.1; }
+  .hero p { margin:0; opacity:.92; font-size:14px; }
+  .stamp { margin-top:10px; display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,.16); font-size:12px; }
+  .grid { display:grid; gap:12px; margin-top:14px; }
+  .kpis { grid-template-columns: repeat(2, 1fr); }
+  .card {
+    background:var(--card); border:1px solid var(--line); border-radius:16px; padding:14px;
+    box-shadow:0 6px 18px rgba(15,23,42,.04);
+  }
+  .label { color:var(--muted); font-size:12px; margin-bottom:6px; }
+  .value { font-weight:800; font-size:26px; line-height:1; }
+  .sub { color:var(--muted); font-size:12px; margin-top:6px; }
+  .section-title { font-size:16px; font-weight:800; margin:2px 0 10px; }
+  .bullets { margin:0; padding-left:18px; }
+  .bullets li { margin:0 0 8px; color:var(--ink); line-height:1.35; }
+  .controls { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  select, input {
+    width:100%; border:1px solid var(--line); border-radius:12px; padding:12px 10px;
+    background:#fff; color:var(--ink); font-size:15px;
+  }
+  .route-summary { display:grid; grid-template-columns:1fr; gap:10px; }
+  .route-box { border-radius:14px; padding:12px; }
+  .best { background:#ecfbf4; border:1px solid #ccefdc; }
+  .worst { background:#fff1f1; border:1px solid #ffd4d4; }
+  .route-title { font-size:12px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; color:var(--muted); }
+  .route-main { margin-top:4px; font-size:18px; font-weight:800; }
+  .route-meta { margin-top:4px; color:var(--muted); font-size:13px; }
+  .barlist { display:grid; gap:10px; }
+  .bar-item { display:grid; gap:6px; }
+  .bar-head { display:flex; justify-content:space-between; gap:8px; font-size:13px; }
+  .bar-head strong { font-weight:700; }
+  .track { height:10px; background:#edf2f7; border-radius:999px; overflow:hidden; }
+  .fill { height:100%; border-radius:999px; }
+  .fill.ok { background:linear-gradient(90deg,#16a34a,#22c55e); }
+  .fill.bad { background:linear-gradient(90deg,#f97316,#ef4444); }
+  .fill.blue { background:linear-gradient(90deg,#2563eb,#38bdf8); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th,td { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+  th { color:var(--muted); font-size:12px; font-weight:700; position:sticky; top:0; background:#fff; }
+  td.num, th.num { text-align:right; }
+  .table-wrap { max-height:360px; overflow:auto; border:1px solid var(--line); border-radius:14px; }
+  .chip { display:inline-block; background:var(--chip); color:#1849a9; padding:4px 8px; border-radius:999px; font-size:12px; font-weight:700; }
+  .footer { color:var(--muted); font-size:12px; margin-top:12px; line-height:1.4; }
+  @media (min-width:700px) {
+    .kpis { grid-template-columns: repeat(4, 1fr); }
+    .route-summary { grid-template-columns:1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <h1>Dashboard móvil - Material POP Televenta</h1>
+    <p>Tablero optimizado para celular. Enfocado en avance, segmentos y rutas con mejor y peor desempeño.</p>
+    <div class="stamp">Base analizada: 6,882 clientes | Ejecutado: 2,251</div>
+  </section>
+
+  <section class="grid kpis">
+    <div class="card"><div class="label">Avance global</div><div class="value">32.7%</div><div class="sub">2,251 ejecutados</div></div>
+    <div class="card"><div class="label">Pendiente</div><div class="value">4,631</div><div class="sub">clientes por ejecutar</div></div>
+    <div class="card"><div class="label">Mejor regional</div><div class="value">Manta</div><div class="sub">57.5% de avance</div></div>
+    <div class="card"><div class="label">Mayor reto</div><div class="value">Quito</div><div class="sub">1,725 pendientes</div></div>
+  </section>
+
+  <section class="card" style="margin-top:14px;">
+    <div class="section-title">Insights principales</div>
+    <ul class="bullets">
+      <li>Avance global de 2.251 de 6.882 clientes (32.7%).</li><li>PLATA es el mayor cuello de botella: 731 ejecutados de 3.861 (18.9%) y 3.130 pendientes.</li><li>Manta lidera por avance (57.5%) y Quito concentra el mayor saldo pendiente (1.725 clientes).</li><li>Pv_Especializada es el tipo de ruta con mejor conversión (70.6%).</li>
+    </ul>
+  </section>
+
+  <section class="card" style="margin-top:14px;">
+    <div class="section-title">Filtros</div>
+    <div class="controls">
+      <div>
+        <div class="label">Regional</div>
+        <select id="regionalFilter"><option value="Todas">Todas</option></select>
+      </div>
+      <div>
+        <div class="label">Tipo de ruta</div>
+        <select id="tipoFilter"><option value="Todos">Todos</option></select>
+      </div>
+    </div>
+    <div style="margin-top:10px;">
+      <div class="label">Mínimo de clientes por ruta</div>
+      <input id="minObj" type="number" value="30" min="1" step="1">
+    </div>
+  </section>
+
+  <section class="grid" style="margin-top:14px;">
+    <div class="card">
+      <div class="section-title">Mejor y peor ruta del filtro</div>
+      <div class="route-summary">
+        <div class="route-box best" id="bestRouteBox"></div>
+        <div class="route-box worst" id="worstRouteBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Avance por regional</div>
+      <div class="barlist" id="regionalBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Segmentos</div>
+      <div class="barlist" id="segmentBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Tipo de ruta</div>
+      <div class="barlist" id="typeBars"></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Top 5 rutas</div>
+      <div class="table-wrap"><table id="topRoutesTable"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Bottom 5 rutas</div>
+      <div class="table-wrap"><table id="bottomRoutesTable"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Grupos con mayor pendiente</div>
+      <div class="table-wrap"><table id="groupTable"></table></div>
+    </div>
+
+    <div class="card">
+      <div class="section-title">Vendedores con más ejecuciones</div>
+      <div class="table-wrap"><table id="vendorTable"></table></div>
+    </div>
+  </section>
+
+  <div class="footer">
+    Fuente: hojas AVANCE, BASE CLIENTES y AVANCE ENCUESTA del archivo proporcionado.
+    El ranking de rutas usa base mínima configurable para evitar sesgos por rutas con muy pocos clientes.
+  </div>
+</div>
+
+<script>
+const DATA = {
+  summary: {"obj_total": 6882, "ejecutado_total": 2251, "avance_total": 0.3270851496657948, "saldo_total": 4631},
+  regions: [{"regional": "Ambato", "obj": 1155, "ejecutado": 290, "avance": 0.2510822510822511, "saldo": 865, "obj_top": 60, "ej_top": 30, "av_top": 0.5, "obj_oro": 510, "ej_oro": 194, "av_oro": 0.3803921568627451, "obj_plata": 585, "ej_plata": 66, "av_plata": 0.11282051282051282}, {"regional": "Cuenca", "obj": 947, "ejecutado": 461, "avance": 0.48680042238648363, "saldo": 486, "obj_top": 40, "ej_top": 24, "av_top": 0.6, "obj_oro": 433, "ej_oro": 307, "av_oro": 0.7090069284064665, "obj_plata": 474, "ej_plata": 130, "av_plata": 0.2742616033755274}, {"regional": "Guayaquil", "obj": 1490, "ejecutado": 552, "avance": 0.3704697986577181, "saldo": 938, "obj_top": 118, "ej_top": 59, "av_top": 0.5, "obj_oro": 574, "ej_oro": 302, "av_oro": 0.5261324041811847, "obj_plata": 798, "ej_plata": 191, "av_plata": 0.23934837092731828}, {"regional": "Manta", "obj": 466, "ejecutado": 268, "avance": 0.575107296137339, "saldo": 198, "obj_top": 23, "ej_top": 19, "av_top": 0.8260869565217391, "obj_oro": 168, "ej_oro": 106, "av_oro": 0.6309523809523809, "obj_plata": 275, "ej_plata": 143, "av_plata": 0.52}, {"regional": "Quito", "obj": 2270, "ejecutado": 545, "avance": 0.24008810572687225, "saldo": 1725, "obj_top": 73, "ej_top": 47, "av_top": 0.6438356164383562, "obj_oro": 706, "ej_oro": 326, "av_oro": 0.46175637393767704, "obj_plata": 1491, "ej_plata": 172, "av_plata": 0.1153588195841717}, {"regional": "Santo Domingo", "obj": 502, "ejecutado": 135, "avance": 0.2689243027888446, "saldo": 367, "obj_top": 41, "ej_top": 25, "av_top": 0.6097560975609756, "obj_oro": 223, "ej_oro": 81, "av_oro": 0.3632286995515695, "obj_plata": 238, "ej_plata": 29, "av_plata": 0.12184873949579832}],
+  segments: [{"segmento": "TOP", "obj": 355, "ejecutado": 204, "avance": 0.5746478873239437, "saldo": 151}, {"segmento": "ORO", "obj": 2614, "ejecutado": 1316, "avance": 0.5034429992348891, "saldo": 1298}, {"segmento": "PLATA", "obj": 3861, "ejecutado": 731, "avance": 0.18932918932918932, "saldo": 3130}],
+  routes: [{"Ruta": "EGE", "Oficina de ventas": "Guayaquil", "Tipo de Ruta": "Pv_Especializada", "obj": 47, "ejecutado": 38, "avance": 0.8085106382978723}, {"Ruta": "EAF", "Oficina de ventas": "Ambato", "Tipo de Ruta": "Pv_Especializada", "obj": 38, "ejecutado": 28, "avance": 0.7368421052631579}, {"Ruta": "EMB", "Oficina de ventas": "Manta", "Tipo de Ruta": "Preventa", "obj": 149, "ejecutado": 100, "avance": 0.6711409395973155}, {"Ruta": "EQ6", "Oficina de ventas": "Quito", "Tipo de Ruta": "Pv_Especializada", "obj": 51, "ejecutado": 30, "avance": 0.5882352941176471}, {"Ruta": "EMA", "Oficina de ventas": "Manta", "Tipo de Ruta": "Autoventa", "obj": 163, "ejecutado": 91, "avance": 0.558282208588957}, {"Ruta": "ECA", "Oficina de ventas": "Cuenca", "Tipo de Ruta": "Preventa", "obj": 347, "ejecutado": 177, "avance": 0.5100864553314121}, {"Ruta": "EMC", "Oficina de ventas": "Manta", "Tipo de Ruta": "Preventa", "obj": 155, "ejecutado": 77, "avance": 0.4967741935483871}, {"Ruta": "ECC", "Oficina de ventas": "Cuenca", "Tipo de Ruta": "Preventa", "obj": 297, "ejecutado": 147, "avance": 0.494949494949495}, {"Ruta": "EGD", "Oficina de ventas": "Guayaquil", "Tipo de Ruta": "Autoventa", "obj": 210, "ejecutado": 102, "avance": 0.4857142857142857}, {"Ruta": "EGH", "Oficina de ventas": "Guayaquil", "Tipo de Ruta": "Autoventa", "obj": 161, "ejecutado": 72, "avance": 0.4472049689440994}, {"Ruta": "ECE", "Oficina de ventas": "Cuenca", "Tipo de Ruta": "Preventa", "obj": 310, "ejecutado": 137, "avance": 0.44193548387096776}, {"Ruta": "EGB", "Oficina de ventas": "Guayaquil", "Tipo de Ruta": "Preventa", "obj": 389, "ejecutado": 159, "avance": 0.4087403598971722}, {"Ruta": "EGC", "Oficina de ventas": "Guayaquil", "Tipo de Ruta": "Autoventa", "obj": 209, "ejecutado": 84, "avance": 0.4019138755980861}, {"Ruta": "EAB", "Oficina de ventas": "Ambato", "Tipo de Ruta": "Preventa", "obj": 385, "ejecutado": 132, "avance": 0.34285714285714286}, {"Ruta": "ESB", "Oficina de ventas": "Santo Domingo", "Tipo de Ruta": "Autoventa", "obj": 153, "ejecutado": 51, "avance": 0.3333333333333333}, {"Ruta": "EQA", "Oficina de ventas": "Quito", "Tipo de Ruta": "Autoventa", "obj": 159, "ejecutado": 52, "avance": 0.3270440251572327}, {"Ruta": "ESA", "Oficina de ventas": "Santo Domingo", "Tipo de Ruta": "Preventa", "obj": 210, "ejecutado": 64, "avance": 0.3047619047619048}, {"Ruta": "EGG", "Oficina de ventas": "Guayaquil", "Tipo de Ruta": "Preventa", "obj": 323, "ejecutado": 97, "avance": 0.30030959752321984}, {"Ruta": "EQ2", "Oficina de ventas": "Quito", "Tipo de Ruta": "Preventa", "obj": 525, "ejecutado": 137, "avance": 0.26095238095238094}, {"Ruta": "EAE", "Oficina de ventas": "Ambato", "Tipo de Ruta": "Preventa", "obj": 405, "ejecutado": 103, "avance": 0.254320987654321}, {"Ruta": "EQ9", "Oficina de ventas": "Quito", "Tipo de Ruta": "Preventa", "obj": 498, "ejecutado": 124, "avance": 0.24899598393574296}, {"Ruta": "EQ5", "Oficina de ventas": "Quito", "Tipo de Ruta": "Preventa", "obj": 538, "ejecutado": 124, "avance": 0.23048327137546468}, {"Ruta": "EQ1", "Oficina de ventas": "Quito", "Tipo de Ruta": "Preventa", "obj": 519, "ejecutado": 78, "avance": 0.15028901734104047}, {"Ruta": "EAC", "Oficina de ventas": "Ambato", "Tipo de Ruta": "Autoventa", "obj": 185, "ejecutado": 27, "avance": 0.14594594594594595}, {"Ruta": "ESC", "Oficina de ventas": "Santo Domingo", "Tipo de Ruta": "Preventa", "obj": 142, "ejecutado": 20, "avance": 0.14084507042253522}, {"Ruta": "EGF", "Oficina de ventas": "Guayaquil", "Tipo de Ruta": "Autoventa", "obj": 166, "ejecutado": 0, "avance": 0.0}, {"Ruta": "EAD", "Oficina de ventas": "Ambato", "Tipo de Ruta": "Autoventa", "obj": 148, "ejecutado": 0, "avance": 0.0}],
+  types: [{"Tipo de Ruta": "Pv_Especializada", "obj": 136, "ejecutado": 96, "avance": 0.7058823529411765}, {"Tipo de Ruta": "Preventa", "obj": 5192, "ejecutado": 1676, "avance": 0.32280431432973805}, {"Tipo de Ruta": "Autoventa", "obj": 1554, "ejecutado": 479, "avance": 0.3082368082368082}],
+  groups: [{"Grupo de clientes": "Panaderia", "obj": 2981, "ejecutado": 798, "avance": 0.2676954042267695, "saldo": 2183}, {"Grupo de clientes": "Panaderia Pasteleria", "obj": 2279, "ejecutado": 962, "avance": 0.4221149627029399, "saldo": 1317}, {"Grupo de clientes": "Horecas - Heladerias", "obj": 369, "ejecutado": 72, "avance": 0.1951219512195122, "saldo": 297}, {"Grupo de clientes": "Tienda", "obj": 279, "ejecutado": 78, "avance": 0.27956989247311825, "saldo": 201}, {"Grupo de clientes": "Pequeñas Industrias", "obj": 204, "ejecutado": 48, "avance": 0.23529411764705882, "saldo": 156}, {"Grupo de clientes": "Pasteleria", "obj": 236, "ejecutado": 84, "avance": 0.3559322033898305, "saldo": 152}, {"Grupo de clientes": "Mayorista", "obj": 148, "ejecutado": 52, "avance": 0.35135135135135137, "saldo": 96}, {"Grupo de clientes": "Otros Reposteros", "obj": 54, "ejecutado": 10, "avance": 0.18518518518518517, "saldo": 44}, {"Grupo de clientes": "Autoser Independient", "obj": 77, "ejecutado": 34, "avance": 0.44155844155844154, "saldo": 43}, {"Grupo de clientes": "Pan de Reparto", "obj": 62, "ejecutado": 24, "avance": 0.3870967741935484, "saldo": 38}, {"Grupo de clientes": "Mayorista Especializ", "obj": 54, "ejecutado": 23, "avance": 0.42592592592592593, "saldo": 31}, {"Grupo de clientes": "Cadenas Pan y Past", "obj": 51, "ejecutado": 31, "avance": 0.6078431372549019, "saldo": 20}],
+  vendors: [{"Vendedor": "EGB", "Nombre": "JAIME MANUEL MENENDEZ GONZALEZ", "ejecutado": 142}, {"Vendedor": "ECA", "Nombre": "JOSE RUBEN PATIÑO CALLE", "ejecutado": 128}, {"Vendedor": "EQ2", "Nombre": "BRYAN OSWALDO ZHAGÑAY ABRIL", "ejecutado": 113}, {"Vendedor": "ECC", "Nombre": "VICENTE NAPOLEON GUERRERO PICO", "ejecutado": 112}, {"Vendedor": "ECE", "Nombre": "EDGAR ANTONIO UNDA ARIAS", "ejecutado": 108}, {"Vendedor": "EQ9", "Nombre": "RENE PAUL MOZO GUALA", "ejecutado": 101}, {"Vendedor": "EAB", "Nombre": "BYRON ROBERTO SUAREZ OJEDA", "ejecutado": 100}, {"Vendedor": "EQ5", "Nombre": "ANGEL PAUL PURUNCAJA CONTERON", "ejecutado": 93}, {"Vendedor": "EMB", "Nombre": "CARLOS ANTONIO CEDEÑO MENDOZA", "ejecutado": 85}, {"Vendedor": "EGD", "Nombre": "JOSE LUIS LEON BARCO", "ejecutado": 84}, {"Vendedor": "EAE", "Nombre": "EDUARDO DAVID GAVILANEZ VILLEGAS", "ejecutado": 83}, {"Vendedor": "EGG", "Nombre": "JOSE GREGORIO LIZANO CARREÑO", "ejecutado": 79}]
+};
+
+const fmtInt = n => new Intl.NumberFormat('es-EC').format(n);
+const fmtPct = n => (n*100).toFixed(1) + '%';
+
+function qs(id) { return document.getElementById(id); }
+
+function barList(el, items, colorClass='blue', labelFn) {
+  el.innerHTML = items.map(it => `
+    <div class="bar-item">
+      <div class="bar-head">
+        <strong>${labelFn(it)}</strong>
+        <span>${fmtPct(it.avance)} · ${fmtInt(it.ejecutado)}/${fmtInt(it.obj)}</span>
+      </div>
+      <div class="track"><div class="fill ${colorClass}" style="width:${Math.max(0,Math.min(100,it.avance*100))}%"></div></div>
+    </div>
+  `).join('');
+}
+
+function renderTable(el, columns, rows) {
+  const thead = `<thead><tr>${columns.map(c => `<th class="${c.num?'num':''}">${c.label}</th>`).join('')}</tr></thead>`;
+  const tbody = `<tbody>${rows.map(r => `<tr>${columns.map(c => `<td class="${c.num?'num':''}">${c.render ? c.render(r[c.key], r) : r[c.key]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  el.innerHTML = thead + tbody;
+}
+
+function populateFilters() {
+  const regionales = [...new Set(DATA.routes.map(r => r['Oficina de ventas']))].sort();
+  const tipos = [...new Set(DATA.routes.map(r => r['Tipo de Ruta']))].sort();
+  qs('regionalFilter').innerHTML = '<option value="Todas">Todas</option>' + regionales.map(v => `<option>${v}</option>`).join('');
+  qs('tipoFilter').innerHTML = '<option value="Todos">Todos</option>' + tipos.map(v => `<option>${v}</option>`).join('');
+}
+
+function getFilteredRoutes() {
+  const regional = qs('regionalFilter').value;
+  const tipo = qs('tipoFilter').value;
+  const minObj = Math.max(1, parseInt(qs('minObj').value || '1', 10));
+  return DATA.routes.filter(r =>
+    (regional === 'Todas' || r['Oficina de ventas'] === regional) &&
+    (tipo === 'Todos' || r['Tipo de Ruta'] === tipo) &&
+    (r.obj >= minObj)
+  );
+}
+
+function routeBoxHTML(title, route, cls) {
+  if (!route) {
+    return `<div class="route-title">${title}</div><div class="route-main">Sin datos</div><div class="route-meta">Ajusta los filtros o baja la base mínima.</div>`;
+  }
+  return `
+    <div class="route-title">${title}</div>
+    <div class="route-main">${route.Ruta} <span class="chip">${fmtPct(route.avance)}</span></div>
+    <div class="route-meta">${route['Oficina de ventas']} · ${route['Tipo de Ruta']}</div>
+    <div class="route-meta">${fmtInt(route.ejecutado)} ejecutados de ${fmtInt(route.obj)} clientes</div>
+  `;
+}
+
+function refresh() {
+  const routes = getFilteredRoutes().slice().sort((a,b) => b.avance - a.avance || b.obj - a.obj);
+  const best = routes[0];
+  const worst = routes[routes.length - 1];
+
+  qs('bestRouteBox').innerHTML = routeBoxHTML('Mejor ruta', best, 'best');
+  qs('worstRouteBox').innerHTML = routeBoxHTML('Ruta crítica', worst, 'worst');
+
+  barList(qs('regionalBars'), DATA.regions.slice().sort((a,b)=>b.avance-a.avance), 'blue', it => it.regional);
+  barList(qs('segmentBars'), DATA.segments.slice().sort((a,b)=>b.avance-a.avance), 'ok', it => `${it.segmento} · pendiente ${fmtInt(it.saldo)}`);
+  barList(qs('typeBars'), DATA.types.slice().sort((a,b)=>b.avance-a.avance), 'blue', it => it['Tipo de Ruta']);
+
+  renderTable(qs('topRoutesTable'), [
+    {key:'Ruta', label:'Ruta'},
+    {key:'Oficina de ventas', label:'Regional'},
+    {key:'avance', label:'Avance', num:true, render:v => fmtPct(v)},
+    {key:'obj', label:'Base', num:true, render:v => fmtInt(v)}
+  ], routes.slice(0,5));
+
+  renderTable(qs('bottomRoutesTable'), [
+    {key:'Ruta', label:'Ruta'},
+    {key:'Oficina de ventas', label:'Regional'},
+    {key:'avance', label:'Avance', num:true, render:v => fmtPct(v)},
+    {key:'obj', label:'Base', num:true, render:v => fmtInt(v)}
+  ], routes.slice(-5).reverse());
+
+  renderTable(qs('groupTable'), [
+    {key:'Grupo de clientes', label:'Grupo'},
+    {key:'saldo', label:'Pendiente', num:true, render:v => fmtInt(v)},
+    {key:'avance', label:'Avance', num:true, render:v => fmtPct(v)}
+  ], DATA.groups);
+
+  renderTable(qs('vendorTable'), [
+    {key:'Vendedor', label:'Ruta'},
+    {key:'Nombre', label:'Vendedor'},
+    {key:'ejecutado', label:'Ejecuciones', num:true, render:v => fmtInt(v)}
+  ], DATA.vendors);
+}
+
+populateFilters();
+['regionalFilter','tipoFilter','minObj'].forEach(id => qs(id).addEventListener('input', refresh));
+refresh();
+</script>
+</body>
+</html>
